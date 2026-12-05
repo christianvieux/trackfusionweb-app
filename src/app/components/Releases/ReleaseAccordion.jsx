@@ -1,8 +1,10 @@
 import {
-    APP_VERSION,
+    CURRENT_RELEASE,
     formatReleaseDate,
     formatReleaseVersion,
+    NEXT_RELEASE,
 } from '../../data/releases'
+import { isPublishedRelease } from '../../utils/releaseStatus'
 import ReleaseEqualizer from './ReleaseEqualizer'
 import ReleaseNotesList from './ReleaseNotesList'
 
@@ -21,8 +23,9 @@ export default function ReleaseAccordion({
     return (
         <div className={`release-accordion release-accordion--${variant}`}>
             {releases.map((release) => {
-                const isCurrent = release.version === APP_VERSION
-                const isUnreleased = release.status === 'unreleased'
+                const isCurrent = release.version === CURRENT_RELEASE.version
+                const isNext = release.version === NEXT_RELEASE?.version
+                const isPublished = isPublishedRelease(release)
 
                 return (
                     <details
@@ -54,12 +57,12 @@ export default function ReleaseAccordion({
                                     <span className="release-version">
                                         {formatReleaseVersion(release.version)}
                                     </span>
-                                    {isUnreleased ? (
-                                        <span>Unreleased</span>
-                                    ) : (
+                                    {isPublished ? (
                                         <time dateTime={release.date}>
                                             {formatReleaseDate(release.date)}
                                         </time>
+                                    ) : (
+                                        <span>Unreleased</span>
                                     )}
                                 </span>
 
@@ -72,10 +75,12 @@ export default function ReleaseAccordion({
                                 </span>
                             </span>
 
-                            {isCurrent && (
+                            {(isCurrent || isNext) && (
                                 <span className="release-current-label">
-                                    {!compact && <ReleaseEqualizer />}
-                                    {isUnreleased ? 'Next' : 'Current'}
+                                    {isCurrent && !compact && (
+                                        <ReleaseEqualizer />
+                                    )}
+                                    {isCurrent ? 'Current' : 'Next'}
                                 </span>
                             )}
 
