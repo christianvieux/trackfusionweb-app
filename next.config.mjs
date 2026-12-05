@@ -31,6 +31,7 @@ const nextConfig = {
     ];
   },
   allowedDevOrigins: resolveAllowedDevOrigins(),
+  experimental: { agentUpgrade: "security" },
 };
 
 export default nextConfig;
