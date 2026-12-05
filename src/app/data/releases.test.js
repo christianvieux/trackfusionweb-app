@@ -37,11 +37,11 @@ describe('release data', () => {
         })
     })
 
-    it('identifies the verified current release separately from the upcoming build', () => {
-        expect(CURRENT_RELEASE).toBe(RELEASES[1])
-        expect(CURRENT_RELEASE.version).toBe('1.0.1')
-        expect(NEXT_RELEASE).toBe(RELEASES[0])
-        expect(NEXT_RELEASE.notes).toContainEqual(
+    it('promotes the verified frontend release and preserves release history', () => {
+        expect(CURRENT_RELEASE).toBe(RELEASES[0])
+        expect(CURRENT_RELEASE.version).toBe('1.1.0')
+        expect(NEXT_RELEASE).toBeUndefined()
+        expect(CURRENT_RELEASE.notes).toContainEqual(
             expect.objectContaining({
                 area: 'Home page',
                 link: { label: 'Open the home page', href: '/home' },
@@ -54,12 +54,12 @@ describe('release data', () => {
                 date,
             }))
         ).toEqual([
-            { version: '1.1.0', status: 'unreleased', date: null },
+            { version: '1.1.0', status: undefined, date: '2026-12-05' },
             { version: '1.0.1', status: undefined, date: '2026-11-10' },
             { version: '1.0.0', status: undefined, date: '2026-11-06' },
         ])
 
-        RELEASES.slice(1).forEach((release) => {
+        RELEASES.forEach((release) => {
             expect(release.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
         })
     })
