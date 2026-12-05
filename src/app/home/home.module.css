@@ -1,0 +1,563 @@
+.home {
+    --tour-text: var(--color-secondary-foreground);
+    --tour-muted: color-mix(
+        in srgb,
+        var(--tour-text) 70%,
+        var(--color-primary)
+    );
+    --tour-border: color-mix(
+        in srgb,
+        var(--color-primary) 24%,
+        var(--color-secondary)
+    );
+    --tour-accent: var(--color-success-hover);
+    container: home / inline-size;
+    width: min(100%, 76rem);
+    color: var(--tour-text);
+}
+
+.tour {
+    --step-duration: 6s;
+    --play-state: running;
+    padding: clamp(1rem, 3cqi, 2.5rem) clamp(0.25rem, 1.5cqi, 1.25rem) 0.75rem;
+}
+
+.tour[data-timeline='paused'] {
+    --play-state: paused;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3cqi, 2.25rem);
+}
+
+.intro h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5cqi, 3.25rem);
+    font-weight: 750;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.intro h1 span {
+    display: block;
+    color: var(--color-primary);
+}
+
+.eyebrow,
+.exampleLabel,
+.stepNumber {
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.eyebrow {
+    margin-bottom: 0.875rem;
+    color: var(--tour-accent);
+    text-transform: uppercase;
+}
+
+.lead {
+    max-width: 47ch;
+    margin-top: 1rem;
+    color: var(--tour-muted);
+    font-size: clamp(0.9375rem, 1.7cqi, 1.0625rem);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+}
+
+.actions a {
+    min-height: 44px;
+    border-radius: 0.625rem;
+    padding-inline: 1rem;
+    font-weight: 650;
+}
+
+.actions a:focus-visible,
+.tourToggle:focus-visible,
+.step:focus-visible {
+    outline: 2px solid var(--tour-accent);
+    outline-offset: 3px;
+}
+
+.primaryAction {
+    border-color: var(--tour-accent);
+    background: var(--tour-accent);
+    color: var(--color-success-foreground);
+}
+
+.primaryAction:hover {
+    background: var(--color-accent-hover);
+}
+
+.window {
+    min-width: 0;
+    border: 1px solid var(--tour-border);
+    border-radius: 1rem;
+    background: var(--color-secondary);
+    box-shadow: var(--shadow-card);
+}
+
+.windowHeader {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.75rem;
+    border-bottom: 1px solid var(--tour-border);
+    color: var(--tour-muted);
+}
+
+.exampleLabel {
+    border: 1px dashed var(--color-primary);
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    color: var(--color-primary);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+}
+
+.stepCount {
+    margin-inline-start: auto;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tourToggle {
+    display: inline-flex;
+    min-width: 4.75rem;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid var(--tour-border);
+    border-radius: 0.5rem;
+    color: var(--tour-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tourToggle:hover {
+    background: var(--color-secondary-hover);
+}
+
+.example {
+    height: 22rem;
+    overflow: clip;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+}
+
+.scene {
+    display: grid;
+    height: 100%;
+    min-width: 0;
+}
+
+.form {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.form :global(.label) {
+    color: var(--tour-muted);
+    font-size: 0.8125rem;
+}
+
+.confirmation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--tour-accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.uploadProgress {
+    display: grid;
+    gap: 0.5rem;
+    border: 1px solid var(--tour-border);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.625rem;
+}
+
+.fieldLabel {
+    margin-bottom: 0.25rem;
+    color: var(--tour-muted);
+    font-size: 0.8125rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.chips :global(.chip) {
+    min-height: 1.375rem;
+    padding-inline: 0.375rem;
+    font-size: 0.6875rem;
+}
+
+.activeChip {
+    background: var(--color-secondary-hover);
+    color: var(--color-primary);
+}
+
+.optionChip {
+    border: 1px solid var(--tour-border);
+    color: var(--tour-muted);
+}
+
+.inactiveChip {
+    opacity: 0.72;
+    filter: saturate(0.4);
+}
+
+.listen {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.filters {
+    display: grid;
+    min-width: 0;
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem 0.375rem;
+}
+
+.sampleRows {
+    min-width: 0;
+    padding-inline: 0.375rem;
+}
+
+.trackRow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.375rem;
+}
+
+.trackRow :global(.track-card-title) {
+    font-size: 0.875rem;
+}
+
+.sampleRows .trackRow {
+    padding-block: 1px;
+}
+
+.duration {
+    color: var(--tour-muted);
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+}
+
+.filteredRow {
+    display: none;
+}
+
+.filteredRow > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.player {
+    margin-top: auto;
+    border-top: 1px solid var(--tour-border);
+    background: var(--color-secondary-hover);
+}
+
+.playerControls {
+    display: flex;
+    min-height: 2.625rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.playerControls .exampleProgress {
+    min-width: 2rem;
+    flex: 1;
+}
+
+.exampleProgress :global(.progress-bar__track) {
+    height: 4px;
+    background: var(--tour-border);
+}
+
+.progressFill,
+.stepFill {
+    background: var(--tour-accent);
+    transform-origin: left;
+}
+
+.progressFill {
+    transition: none;
+}
+
+.favorite {
+    color: var(--color-tag-d);
+    fill: currentColor;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: clamp(1.125rem, 2.5cqi, 1.625rem);
+}
+
+.step {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 0 0 0.75rem 0.75rem;
+    padding: 0.875rem 0.75rem;
+    color: var(--tour-muted);
+    text-align: start;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.step[aria-selected='true'],
+.step:hover {
+    background: var(--color-secondary-hover);
+}
+
+.step[aria-selected='true'] .stepNumber {
+    color: var(--tour-accent);
+}
+
+.step strong {
+    display: block;
+    margin-block: 0.25rem 0.125rem;
+    color: var(--tour-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.progress,
+.stepFill {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+}
+
+.progress {
+    background: var(--tour-border);
+}
+
+@container home (max-width: 47.5rem) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+    @container home (min-width: 38rem) {
+        .tour {
+            padding: 0.5rem clamp(0.375rem, 1.35cqi, 0.875rem) 0.25rem;
+        }
+
+        .hero {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: clamp(1rem, 2.4cqi, 1.75rem);
+        }
+
+        .windowHeader {
+            min-height: 3.25rem;
+            padding-block: 0.1875rem;
+        }
+
+        .example {
+            height: 19rem;
+        }
+
+        .form {
+            gap: 0.25rem;
+            padding-block: 0.4375rem;
+        }
+
+        .form :global(.input),
+        .dropZone {
+            min-height: 2rem;
+            padding-block: 0.375rem;
+        }
+
+        .uploadProgress {
+            gap: 0.375rem;
+            padding-block: 0.375rem;
+        }
+
+        .filters {
+            gap: 0.25rem;
+            padding-block: 0.375rem 0.25rem;
+        }
+
+        .sampleRows :global(.track-card-left) > :first-child {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .sampleRows :global(.track-card-title),
+        .sampleRows :global(.track-card-subtitle) {
+            line-height: 1.2;
+        }
+
+        .steps {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 0.625rem;
+        }
+
+        .step {
+            padding: 0.4375rem 0.5rem;
+            font-size: 0.8125rem;
+            line-height: 1.35;
+        }
+
+        .step strong {
+            font-size: 0.875rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tourToggle {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tour:not([data-timeline='still']) {
+        .scene {
+            animation: enter 320ms ease both;
+            animation-play-state: var(--play-state);
+        }
+
+        .reveal {
+            animation: enter 360ms ease var(--cue) both;
+            animation-play-state: var(--play-state);
+        }
+
+        .stepFill {
+            animation: fill var(--step-duration) linear both;
+            animation-play-state: var(--play-state);
+        }
+
+        .progressFill {
+            animation: fill 2.6s linear var(--cue) both;
+            animation-play-state: var(--play-state);
+        }
+
+        .typing input {
+            animation: type-query 700ms steps(4, end) 500ms both;
+            animation-play-state: var(--play-state);
+        }
+
+        .selectedFilter {
+            animation: choose-filter 300ms ease 1.8s both;
+            animation-play-state: var(--play-state);
+        }
+
+        .filteredRow {
+            display: grid;
+            animation: filter-row 400ms ease 2.2s both;
+            animation-play-state: var(--play-state);
+        }
+
+        .selectedTrack {
+            animation: choose-track 300ms ease 2.6s both;
+            animation-play-state: var(--play-state);
+        }
+
+        .favorite {
+            animation: favorite 350ms ease 1.2s both;
+            animation-play-state: var(--play-state);
+        }
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes fill {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes type-query {
+    from {
+        clip-path: inset(0 calc(100% - 41px) 0 0);
+    }
+    to {
+        clip-path: inset(0 calc(100% - 41px - 4ch) 0 0);
+    }
+}
+
+@keyframes choose-filter {
+    from {
+        opacity: 0.72;
+        filter: saturate(0.4);
+    }
+}
+
+@keyframes filter-row {
+    from {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+    to {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes choose-track {
+    from {
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+@keyframes favorite {
+    from {
+        fill: transparent;
+        color: var(--tour-muted);
+        transform: scale(0.88);
+    }
+    60% {
+        transform: scale(1.24);
+    }
+}

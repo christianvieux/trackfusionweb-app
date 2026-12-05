@@ -29,6 +29,7 @@ const SearchInput = forwardRef(function SearchInput(
         label = 'Search tracks',
         enableShortcut = false,
         name = 'track-search',
+        readOnly = false,
     },
     forwardedRef
 ) {
@@ -38,7 +39,7 @@ const SearchInput = forwardRef(function SearchInput(
     useImperativeHandle(forwardedRef, () => inputRef.current)
 
     useEffect(() => {
-        if (!enableShortcut) return undefined
+        if (!enableShortcut || readOnly) return undefined
 
         function focusSearch(event) {
             if (
@@ -58,7 +59,7 @@ const SearchInput = forwardRef(function SearchInput(
 
         document.addEventListener('keydown', focusSearch)
         return () => document.removeEventListener('keydown', focusSearch)
-    }, [enableShortcut])
+    }, [enableShortcut, readOnly])
 
     function clearAndFocus() {
         onClear?.()
@@ -85,14 +86,15 @@ const SearchInput = forwardRef(function SearchInput(
                 name={name}
                 type="search"
                 value={value}
+                readOnly={readOnly}
                 onChange={onChange}
-                onKeyDown={handleKeyDown}
+                onKeyDown={readOnly ? undefined : handleKeyDown}
                 placeholder={placeholder}
-                aria-keyshortcuts={enableShortcut ? '/' : undefined}
+                aria-keyshortcuts={enableShortcut && !readOnly ? '/' : undefined}
                 className="track-search-input"
             />
 
-            {value ? (
+            {!readOnly && value ? (
                 <button
                     type="button"
                     aria-label="Clear search"
@@ -101,7 +103,7 @@ const SearchInput = forwardRef(function SearchInput(
                 >
                     <X aria-hidden="true" className="size-4" />
                 </button>
-            ) : enableShortcut ? (
+            ) : !readOnly && enableShortcut ? (
                 <kbd className="track-search-shortcut" aria-hidden="true">
                     /
                 </kbd>
