@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
-import { LATEST_RELEASE } from '../data/releases'
+import { CURRENT_RELEASE } from '../data/releases'
 import {
     initializeReleaseStatus,
     markReleaseViewed,
@@ -14,13 +14,9 @@ export default function useReleaseStatus() {
     const [hasUnreadRelease, setHasUnreadRelease] = useState(false)
 
     useEffect(() => {
-        setHasUnreadRelease(
-            initializeReleaseStatus(window.localStorage, LATEST_RELEASE)
-        )
-
         function syncReleaseStatus() {
             setHasUnreadRelease(
-                initializeReleaseStatus(window.localStorage, LATEST_RELEASE)
+                initializeReleaseStatus(window.localStorage, CURRENT_RELEASE)
             )
         }
 
@@ -28,6 +24,7 @@ export default function useReleaseStatus() {
             if (event.key === RELEASE_VIEW_STORAGE_KEY) syncReleaseStatus()
         }
 
+        syncReleaseStatus()
         window.addEventListener(RELEASE_VIEW_EVENT, syncReleaseStatus)
         window.addEventListener('storage', handleStorage)
 
@@ -38,7 +35,7 @@ export default function useReleaseStatus() {
     }, [])
 
     const markLatestReleaseViewed = useCallback(() => {
-        markReleaseViewed(window.localStorage, LATEST_RELEASE.version)
+        markReleaseViewed(window.localStorage, CURRENT_RELEASE)
         setHasUnreadRelease(false)
         window.dispatchEvent(new Event(RELEASE_VIEW_EVENT))
     }, [])

@@ -4,6 +4,22 @@ import { XCircle } from "lucide-react";
 
 import { getFileExtensions, getFileInputName } from "./utils";
 
+export function UploadDropZone({ icon, label, children, className = "" }) {
+  const Container = children ? "label" : "div";
+
+  return (
+    <Container className={`flex min-w-0 justify-center rounded-lg border-2 border-dashed border-accent bg-muted p-4 ${
+      children ? "cursor-pointer transition hover:border-primary hover:bg-secondary-hover" : ""
+    } ${className}`}>
+      {children}
+      <div className="flex min-w-0 items-center gap-2 text-primary">
+        {icon}
+        <span className="min-w-0 break-words text-center">{label}</span>
+      </div>
+    </Container>
+  );
+}
+
 export default function FileUploadField({
   type,
   file,
@@ -32,7 +48,7 @@ export default function FileUploadField({
 
   return (
     <div className="min-w-0 space-y-2">
-      <label className="flex min-w-0 cursor-pointer justify-center rounded-lg border-2 border-dashed border-accent bg-muted p-4 transition hover:border-primary hover:bg-secondary-hover">
+      <UploadDropZone icon={icon} label={label}>
         <input
           ref={inputRef}
           name={inputName}
@@ -44,12 +60,7 @@ export default function FileUploadField({
           aria-describedby={error ? errorId : undefined}
           aria-invalid={Boolean(error)}
         />
-
-        <div className="flex min-w-0 items-center gap-2 text-primary">
-          {icon}
-          <span className="min-w-0 break-words text-center">{label}</span>
-        </div>
-      </label>
+      </UploadDropZone>
 
       {file && (
         <div className="flex min-w-0 items-center gap-3 rounded-md bg-secondary p-2">

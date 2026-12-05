@@ -6,7 +6,7 @@ import { Tag, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 
 import {
-    APP_VERSION,
+    CURRENT_RELEASE,
     formatReleaseVersion,
     RELEASES,
 } from '../../data/releases'
@@ -88,13 +88,11 @@ export default function ReleaseBadge() {
         }
     }, [isOpen])
 
-    const versionLabel = formatReleaseVersion(APP_VERSION)
-    const isUnreleased = RELEASES[0].status === 'unreleased'
-    const accessibleLabel = isUnreleased
-        ? `Upcoming version ${APP_VERSION}, open release notes`
-        : hasUnreadRelease
-          ? `Version ${APP_VERSION}, new release notes`
-          : `Version ${APP_VERSION}, open release notes`
+    const version = CURRENT_RELEASE.version
+    const versionLabel = formatReleaseVersion(version)
+    const accessibleLabel = hasUnreadRelease
+        ? `Version ${version}, new release notes`
+        : `Version ${version}, open release notes`
 
     return (
         <div ref={containerRef} className="release-badge-container">
@@ -156,11 +154,7 @@ export default function ReleaseBadge() {
                         />
 
                         <div className="release-card-footer">
-                            <span>
-                                {isUnreleased
-                                    ? `${versionLabel} is coming next`
-                                    : `You're on ${versionLabel}`}
-                            </span>
+                            <span>Current release {versionLabel}</span>
                             <Link
                                 href="/changelog"
                                 onClick={() =>

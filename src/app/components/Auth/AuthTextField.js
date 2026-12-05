@@ -21,6 +21,8 @@ export default function AuthTextField({
   maxLength,
   minLength,
   isDisabled = false,
+  isReadOnly = false,
+  reserveErrorSpace = true,
   trailingContent,
 }) {
   return (
@@ -33,6 +35,7 @@ export default function AuthTextField({
       isRequired={isRequired}
       minLength={minLength}
       isDisabled={isDisabled}
+      isReadOnly={isReadOnly}
       className="min-w-0"
     >
       <Label className="text-foreground text-sm">{label}</Label>
@@ -60,7 +63,7 @@ export default function AuthTextField({
         </Description>
       )}
 
-      <div className="min-h-5">
+      <div className={reserveErrorSpace ? "min-h-5" : undefined}>
         <FieldError className="text-danger text-xs" />
       </div>
     </TextField>

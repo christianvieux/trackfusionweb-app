@@ -71,20 +71,17 @@ describe('release status', () => {
             [RELEASE_VIEW_STORAGE_KEY]: '1.0.1',
         })
 
-        expect(
-            initializeReleaseStatus(storage, {
-                ...release,
-                status: 'unreleased',
-                date: null,
-            })
-        ).toBe(false)
+        const unreleased = { ...release, status: 'unreleased', date: null }
+
+        expect(initializeReleaseStatus(storage, unreleased)).toBe(false)
+        expect(markReleaseViewed(storage, unreleased)).toBe(false)
         expect(storage.getItem(RELEASE_VIEW_STORAGE_KEY)).toBe('1.0.1')
     })
 
     it('persists the viewed release', () => {
         const storage = createStorage()
 
-        expect(markReleaseViewed(storage, release.version)).toBe(true)
+        expect(markReleaseViewed(storage, release)).toBe(true)
         expect(storage.getItem(RELEASE_VIEW_STORAGE_KEY)).toBe('1.2.0')
     })
 })

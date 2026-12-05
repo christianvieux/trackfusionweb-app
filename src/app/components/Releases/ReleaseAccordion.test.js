@@ -7,26 +7,31 @@ import ReleaseAccordion from './ReleaseAccordion'
 import ReleaseNotesList, { groupReleaseNotes } from './ReleaseNotesList'
 
 describe('release presentation', () => {
-    it('opens only the current version by default', () => {
-        const markup = renderToStaticMarkup(
-            createElement(ReleaseAccordion, {
-                releases: RELEASES,
-                name: 'release-test',
-            })
-        )
+    it.each(['page', 'popover'])(
+        'opens the verified current release and labels the next build in the %s',
+        (variant) => {
+            const markup = renderToStaticMarkup(
+                createElement(ReleaseAccordion, {
+                    releases: RELEASES,
+                    name: 'release-test',
+                    variant,
+                })
+            )
 
-        expect(markup.match(/<details/g)).toHaveLength(3)
-        expect(markup.match(/ open=""/g)).toHaveLength(1)
-        expect(markup).toContain('id="release-1-1-0"')
-        expect(markup).toContain('id="release-1-0-1"')
-        expect(markup).toContain('id="release-1-0-0"')
-        expect(markup).toContain('name="release-test"')
-        expect(markup).toContain(
-            'class="release-summary-preview">Music controls, forms, uploads, and feedback now work more smoothly across phones and desktops.'
-        )
-        expect(markup).toContain('Unreleased')
-        expect(markup).not.toContain('class="release-summary"')
-    })
+            expect(markup.match(/<details/g)).toHaveLength(3)
+            expect(markup.match(/ open=""/g)).toHaveLength(1)
+            const [, upcoming, current] = markup.split('<details')
+            expect(upcoming).toContain('id="release-1-1-0"')
+            expect(upcoming).toContain('Unreleased')
+            expect(upcoming).toContain('>Next</span>')
+            expect(upcoming).not.toContain(' open=""')
+            expect(current).toContain('id="release-1-0-1"')
+            expect(current).toContain(' open=""')
+            expect(current).toContain('Current</span>')
+            expect(markup).toContain('id="release-1-0-0"')
+            expect(markup).toContain('name="release-test"')
+        }
+    )
 
     it('groups changes in New, Improved, Fixed order with area labels', () => {
         const notes = [...RELEASES[1].notes, ...RELEASES[0].notes]

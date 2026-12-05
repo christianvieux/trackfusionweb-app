@@ -1098,12 +1098,6 @@ body {
         container-type: inline-size;
     }
 
-    /* Slides keep their intrinsic height on short screens instead of clipping
-       against a second viewport calculation with guessed footer dimensions. */
-    .home-page #slide_backdrop {
-        min-height: min(640px, calc(100svh - 160px));
-    }
-
     .profile-header-wide {
         display: none;
     }
@@ -2896,18 +2890,6 @@ body {
 
     .trackIsBeingHovered {
         @apply scale-[1.02];
-    }
-
-    .embla {
-        overflow: hidden;
-    }
-
-    .embla__container {
-        display: flex;
-    }
-
-    .embla__slide {
-        flex: 0 0 100%;
     }
 }
 

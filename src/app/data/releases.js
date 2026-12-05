@@ -1,4 +1,5 @@
 import packageMetadata from '../../../package.json'
+import { isPublishedRelease } from '../utils/releaseStatus'
 
 export const APP_VERSION = packageMetadata.version
 
@@ -11,9 +12,15 @@ export const RELEASES = [
         date: null,
         title: 'More confidence on every screen',
         summary:
-            'Music controls, forms, uploads, and feedback now work more smoothly across phones and desktops.',
+            'Take a tour of TrackFusionWeb on the redesigned home page, with smoother music controls, forms, and uploads across devices.',
         highlight: true,
         notes: [
+            {
+                type: 'new',
+                area: 'Home page',
+                text: 'An animated walkthrough shows how to create an account, upload audio, find tracks, and save or share them.',
+                link: { label: 'Open the home page', href: '/home' },
+            },
             {
                 type: 'new',
                 area: 'Feedback',
@@ -115,7 +122,10 @@ export const RELEASES = [
     },
 ]
 
-export const LATEST_RELEASE = RELEASES[0]
+export const CURRENT_RELEASE = RELEASES.find(isPublishedRelease)
+export const NEXT_RELEASE = RELEASES.find(
+    (release) => release.status === 'unreleased'
+)
 
 export function formatReleaseVersion(version) {
     return `v${version}`

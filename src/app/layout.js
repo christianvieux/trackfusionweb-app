@@ -1,5 +1,4 @@
 import "../../public/css/global.css";
-import "../../public/css/shooting_stars.css";
 
 import App from "./components/app";
 import { SessionProvider } from "./context/SessionContext";

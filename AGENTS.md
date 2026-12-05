@@ -14,3 +14,11 @@ Before changing the track browser, playback Stage, or queue, read
 `docs/UI_GUARDRAILS.md`. These interaction contracts are part of the feature,
 not optional visual details. Preserve them unless the user explicitly asks to
 remove or replace one.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

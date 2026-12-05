@@ -39,8 +39,8 @@ export default function ChangelogPage() {
             >
                 <h2 id="whats-new-heading">What&apos;s new</h2>
                 <p className="updates-lead">
-                    A simple record of what changed in each version. The next
-                    version stays marked Unreleased until it is live.
+                    See what changed in each release and what&apos;s coming next.
+                    Upcoming updates stay marked Unreleased until the release is verified.
                 </p>
 
                 <div className="updates-ruler updates-release-ruler">

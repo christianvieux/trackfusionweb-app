@@ -1,13 +1,22 @@
 import { describe, expect, it } from 'vitest'
 
 import packageMetadata from '../../../package.json'
-import { APP_VERSION, RELEASES, RELEASE_NOTE_TYPES } from './releases'
+import lockfile from '../../../package-lock.json'
+import {
+    APP_VERSION,
+    CURRENT_RELEASE,
+    NEXT_RELEASE,
+    RELEASES,
+    RELEASE_NOTE_TYPES,
+} from './releases'
 
-const workingRoutes = new Set(['/changelog', '/feed', '/how-it-works'])
+const workingRoutes = new Set(['/changelog', '/feed', '/home', '/how-it-works'])
 
 describe('release data', () => {
-    it('keeps the current release aligned with the package version', () => {
+    it('keeps the build aligned with the package metadata and newest entry', () => {
         expect(APP_VERSION).toBe(packageMetadata.version)
+        expect(lockfile.version).toBe(APP_VERSION)
+        expect(lockfile.packages[''].version).toBe(APP_VERSION)
         expect(RELEASES[0].version).toBe(APP_VERSION)
         expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+$/)
     })
@@ -28,7 +37,16 @@ describe('release data', () => {
         })
     })
 
-    it('keeps the next version unreleased and preserves verified releases', () => {
+    it('identifies the verified current release separately from the upcoming build', () => {
+        expect(CURRENT_RELEASE).toBe(RELEASES[1])
+        expect(CURRENT_RELEASE.version).toBe('1.0.1')
+        expect(NEXT_RELEASE).toBe(RELEASES[0])
+        expect(NEXT_RELEASE.notes).toContainEqual(
+            expect.objectContaining({
+                area: 'Home page',
+                link: { label: 'Open the home page', href: '/home' },
+            })
+        )
         expect(
             RELEASES.map(({ version, status, date }) => ({
                 version,

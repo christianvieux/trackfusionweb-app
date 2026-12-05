@@ -271,17 +271,18 @@ GitHub Actions runs the same checks on pushes and pull requests.
 
 ## Preparing an App release
 
-`package.json` is the authoritative source for the version shown in the App.
-Use semantic versions and change the version only when preparing a frontend
-release—not for every commit or pull request.
+`package.json` defines the frontend build version. The public badge and
+What's New use `src/app/data/releases.js` to identify the latest verified
+release. Update the build version when preparing a new semantic release.
 
 1. Choose the next release version and update `package.json` plus
    `package-lock.json` (for example, `npm version 1.1.0 --no-git-tag-version`).
-2. In `src/app/data/releases.js`, change the outgoing current entry to its
-   literal version, then add the new release first with `APP_VERSION`,
-   `status: 'unreleased'`, `date: null`, a short user-facing title, and a few
-   Added, Improved, or Fixed notes. Add the verified UTC release date and remove
-   the unreleased status only after production deployment is confirmed.
+2. In `src/app/data/releases.js`, give the previous build entry its literal
+   version and put the new entry first with `APP_VERSION`,
+   `status: 'unreleased'`, `date: null`, and short user-facing notes. Add the
+   verified UTC release date and remove the unreleased status after confirming
+   the production release. The badge and What's New will then promote it
+   automatically.
 3. Add links only when they point to a working App route and help the reader
    take a next step. Set `highlight` only for a meaningful user-facing release.
 4. Run `npm run lint`, `npm test`, and `npm run build -- --webpack` before the
