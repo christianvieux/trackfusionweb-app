@@ -8,11 +8,10 @@ export const RELEASE_NOTE_TYPES = ['new', 'improved', 'fixed']
 export const RELEASES = [
     {
         version: APP_VERSION,
-        status: 'unreleased',
-        date: null,
+        date: '2026-12-05',
         title: 'More confidence on every screen',
         summary:
-            'Take a tour of TrackFusionWeb on the redesigned home page, with smoother music controls, forms, and uploads across devices.',
+            'Try the walkthrough on the redesigned home page. Player controls, upload screens, and forms are easier to use across devices.',
         highlight: true,
         notes: [
             {
@@ -24,7 +23,7 @@ export const RELEASES = [
             {
                 type: 'new',
                 area: 'Feedback',
-                text: 'You can report a problem or share an idea from the bottom of any page, with a clear confirmation when it is sent.',
+                text: 'Use the feedback form in the footer to report a problem or share an idea.',
             },
             {
                 type: 'improved',
@@ -45,6 +44,11 @@ export const RELEASES = [
                 type: 'fixed',
                 area: 'Mobile',
                 text: 'Contact details, analysis results, account pages, track details, and dialogs fit small screens more reliably.',
+            },
+            {
+                type: 'fixed',
+                area: 'site',
+                text: 'The site now runs on an updated framework with security fixes.',
             },
         ],
     },

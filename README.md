@@ -280,8 +280,8 @@ release. Update the build version when preparing a new semantic release.
 2. In `src/app/data/releases.js`, give the previous build entry its literal
    version and put the new entry first with `APP_VERSION`,
    `status: 'unreleased'`, `date: null`, and short user-facing notes. Add the
-   verified UTC release date and remove the unreleased status after confirming
-   the production release. The badge and What's New will then promote it
+   verified UTC release date and remove the unreleased status after verifying
+   the production App deployment. The badge and What's New will then promote it
    automatically.
 3. Add links only when they point to a working App route and help the reader
    take a next step. Set `highlight` only for a meaningful user-facing release.
